@@ -1,6 +1,8 @@
 # Teaching Companion – public version 0.1
 
-A free set of tools for primary-school English teachers (made for Algerian schools: levels 3PS, 4PS, 5PS, two groups per level).
+A free set of tools for primary-school English teachers.
+
+> **Made for Algerian teachers only.** It follows the Algerian primary-school system (levels 3PS, 4PS, 5PS, the Ministry's grids, marks and remarks, the school calendar, Arabic names). It is not designed for other countries and may not fit them.
 
 > **Free to use. Not for commercial use – in any way.**
 > You may use, copy and share it for teaching and other non-commercial purposes. You may not sell it, charge for it,
@@ -17,6 +19,8 @@ A free set of tools for primary-school English teachers (made for Algerian schoo
 It has **no learner games**, no ads, no accounts and no tracking. Your pupils' names and marks stay on your own devices (and your own Google Drive if you choose to sync).
 
 ## Get it / update it / install it again
+
+> The Windows files are free and unsigned, so Windows shows an "unknown publisher" warning the first time: click **More info → Run anyway**. Details in [HOW-TO-USE.txt](HOW-TO-USE.txt).
 
 Downloads are on the project page, under **Releases**:
 

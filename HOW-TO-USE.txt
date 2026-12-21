@@ -2,10 +2,21 @@ TEACHING COMPANION – HOW TO USE IT (simple guide)
 ==================================================
 Free to use. Not for commercial use in any way (see LICENSE).
 
+WHO IT IS FOR
+These apps are made for ALGERIAN primary-school English teachers only: levels 3PS, 4PS and 5PS, the Ministry's
+evaluation grids, marks and remarks, the Algerian school calendar and Arabic names. They are not made for other
+countries or school systems and may not fit them.
+
+WINDOWS WARNING ("Windows protected your PC")
+The Windows files are free and not digitally signed (a signature costs money), so Windows shows a warning the first time. This is normal.
+- Click "More info", then "Run anyway".
+- Or, before running: right-click the downloaded file > Properties > tick "Unblock" at the bottom > OK.
+The Android app is not affected. (Android may ask you to allow installing from the browser or file manager.)
+
 1. INSTALL
 - Phone or tablet (Android): download the .apk from the Releases page, open it, and allow "install from this source" if Android asks.
 - Windows PC: download the Teaching Companion zip, unzip it anywhere and open TeachingCompanion.exe (nothing to install).
-- Teacher Tools (Windows): download TeacherTools-Setup.exe and run it. SmartScreen may say "unknown publisher": this is normal for a free app with no paid certificate.
+- Teacher Tools (Windows): download TeacherTools-Setup.exe (or the portable file, which installs nothing) and run it. See the Windows warning above.
 - To update or reinstall: use the same Releases page (the "About" button inside each app opens it).
 
 2. FIRST START (Teaching Companion)
