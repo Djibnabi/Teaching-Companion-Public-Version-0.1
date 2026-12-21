@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Exam Papers</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' file: blob: data:; font-src file:; worker-src file: blob:">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="pdf-loader.js"></script>
+</head><body>
+<header>
+  <h1>📝 Exam Papers</h1>
+  <span class="sub">Each pupil's paper with their name on it</span>
+  <nav class="tabs">
+    <button id="tabBtnPapers" class="tab on">🖨 Papers</button>
+    <button id="tabBtnClasses" class="tab">👥 My classes</button>
+    <button id="tabBtnCodes" class="tab">🔎 Check a code</button>
+  </nav>
+  <span id="school" class="school"></span>
+  <button id="aboutBtn" class="tab about" title="About Exam Papers">ⓘ</button>
+</header>
+<main id="tabPapers">
+  <aside id="side">
+    <section class="step">
+      <h2><span class="n">1</span> The paper</h2>
+      <button id="open" class="big">📂 Open the exam or assessment…</button>
+      <div id="file" class="file muted">Word (.docx), PDF, or a picture of the paper (.jpg, .png – choose all the pages at once). You can also drop the files here.</div>
+      <div id="pageRow" class="pagerow" hidden>
+        <div id="pageNote" class="note"></div>
+        <div id="pageChecks" class="chips"></div>
+      </div>
+    </section>
+
+    <section class="step">
+      <h2><span class="n">2</span> The class</h2>
+      <div id="classes" class="chips"></div>
+      <div id="numnote" class="note" hidden></div>
+      <label class="schoolrow">School on the papers <input id="schoolName" placeholder="e.g. Example primary school" maxlength="80"></label>
+    </section>
+
+    <section class="step">
+      <h2><span class="n">3</span> The type</h2>
+      <div class="chips">
+        <label class="chip big"><input type="radio" name="kind" value="exam" checked> <span>📄 Exam<small>one A4 paper per pupil</small></span></label>
+        <label class="chip big"><input type="radio" name="kind" value="assessment"> <span>📑 Assessment / worksheet<small>two A5 copies side by side on landscape A4</small></span></label>
+      </div>
+      <label id="everyRow" class="check" hidden><input type="checkbox" id="every"> Name band on every page (not only the first)</label>
+    </section>
+
+    <section class="step grow">
+      <h2><span class="n">4</span> The pupils <span id="count" class="count"></span></h2>
+      <div class="row">
+        <button id="all" class="small">Tick all</button>
+        <button id="none" class="small">Untick all</button>
+        <label class="spare">Spare copies without a name <input type="number" id="spare" min="0" max="10" value="0"></label>
+      </div>
+      <ol id="pupils"></ol>
+    </section>
+  </aside>
+
+  <section id="view">
+    <div class="bar">
+      <div id="summary" class="summary">Open a paper and choose a class.</div>
+      <div class="actions">
+        <select id="printer" title="Printer"></select>
+        <button id="print" class="primary" disabled>🖨 Print</button>
+        <button id="save" disabled title="Make one PDF file with all the papers: put it on a USB stick and print it anywhere (school, print shop) without this app">💾 Export as PDF</button>
+      </div>
+    </div>
+    <div id="msg" class="msg" hidden></div>
+    <div id="pages" class="pages"><div class="empty">The papers will show here before printing.</div></div>
+  </section>
+</main>
+<main id="tabClasses" hidden>
+  <aside>
+    <section class="step">
+      <h2>👥 My classes</h2>
+      <div class="muted small-text">Your own class lists. Use them when Teaching Companion is not on this PC, or for another class.</div>
+      <div id="myList" class="mylist"></div>
+    </section>
+    <section class="step">
+      <h2>＋ A new class</h2>
+      <div class="form">
+        <label>Level <input id="newLevel" list="levels" value="3PS" size="8"></label>
+        <label>Class <input id="newCls" value="2" size="4"></label>
+        <button id="newClass" class="primary">Add the class</button>
+      </div>
+      <datalist id="levels"><option>3PS</option><option>4PS</option><option>5PS</option><option>1AM</option><option>2AM</option><option>3AM</option><option>4AM</option></datalist>
+    </section>
+  </aside>
+  <section id="classView" class="classview">
+    <div id="noClass" class="empty">Add a class on the left, then put the pupils' names in it.</div>
+    <div id="classBox" hidden>
+      <div class="bar">
+        <label>Level <input id="edLevel" list="levels" size="8"></label>
+        <label>Class <input id="edCls" size="4"></label>
+        <span id="edCount" class="muted"></span>
+        <div class="actions"><button id="delClass" class="danger">🗑 Delete this class</button></div>
+      </div>
+      <div class="classbody">
+        <div class="addbox">
+          <h3>Add names</h3>
+          <textarea id="paste" rows="10" placeholder="Type or paste the names here, one name per line.&#10;&#10;Example:&#10;Amina Benali&#10;Karim Haddad"></textarea>
+          <button id="addNames" class="primary">＋ Add these names</button>
+          <div class="or">or</div>
+          <button id="importNames" class="big">📥 Import from Excel or CSV…</button>
+          <div class="muted small-text">New pupils get the next free number. Deleting a pupil never changes the other numbers.</div>
+        </div>
+        <div class="pupilbox">
+          <div class="row">
+            <button id="sortAZ" class="small">Sort A–Z</button>
+            <button id="renumber" class="small">Number again 1, 2, 3… in this order</button>
+          </div>
+          <table id="pupilTable"><thead><tr><th>N°</th><th>Name</th><th></th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="importDlg" class="dlg" hidden>
+  <div class="dlgbox">
+    <h2>Import names from <span id="impFile"></span></h2>
+    <p>Tick the column(s) that hold the name. Two columns (surname and first name) are joined.</p>
+    <label class="check">The names start at row <input type="number" id="impStart" min="1" value="1" style="width:60px"> <span class="muted">(rows above it are titles or headings)</span></label>
+    <div class="imptable"><table id="impTable"></table></div>
+    <div id="impPreview" class="muted"></div>
+    <div class="row right"><button id="impCancel">Cancel</button><button id="impOk" class="primary">Add the names</button></div>
+  </div>
+</div>
+<main id="tabCodes" hidden>
+  <aside>
+    <section class="step">
+      <h2>🔎 Check a code</h2>
+      <div class="muted small-text">Every copy has a code of 4 signs in its name band, next to the school. It is different on each copy and changes every time you print.</div>
+      <input id="codeIn" class="codein" maxlength="6" placeholder="K7FM" autocomplete="off" spellcheck="false">
+      <div id="codeOut"></div>
+    </section>
+    <section class="step">
+      <h2>How it helps</h2>
+      <div class="muted small-text">
+        <p>• <b>A paper looks prepared in advance?</b> Type its code. If the code was never printed, or belongs to another pupil, the paper is not the one you gave.</p>
+        <p>• <b>A paper got out?</b> Its code tells you whose copy (or which spare copy) it was.</p>
+        <p>The list is kept on this PC only. Papers printed on another computer are not in it.</p>
+      </div>
+    </section>
+  </aside>
+  <section class="classview codesview">
+    <h2 class="runshead">Papers printed or saved</h2>
+    <div id="runs"></div>
+  </section>
+</main>
+<div id="aboutDlg" class="dlg" hidden>
+  <div class="dlgbox about-box">
+    <h2>📝 Exam Papers</h2>
+    <p id="aboutVer" class="muted"></p>
+    <p>Prints exam and assessment papers with each pupil's name on them: the name in joined-up school writing, a line to copy it, and the pupil's level, class and number.</p>
+    <p>Your class lists stay on this computer. Nothing is sent anywhere.</p>
+    <h3>Made with</h3>
+    <ul>
+      <li><b>Playwrite FR Trad</b> font © The Playwrite Project Authors (TypeTogether) — SIL Open Font License 1.1 (<a href="#" id="aboutOfl">read the licence</a>)</li>
+      <li><b>Electron</b> — MIT License</li>
+      <li><b>PDF.js</b> (Mozilla) — Apache License 2.0</li>
+      <li><b>pdf-lib</b> — MIT License</li>
+    </ul>
+    <div class="row right"><button id="aboutClose" class="primary">Close</button></div>
+  </div>
+</div>
+<script src="classes.js"></script>
+<script src="codes.js"></script>
+<script src="app.js"></script>
+</body></html>

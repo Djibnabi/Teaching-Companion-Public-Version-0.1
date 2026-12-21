@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Name Corrector</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>✎ Name Corrector</h1>
+  <span class="sub">Fix a name once – Teaching Companion, Name Slips and Exam Papers all use it</span>
+  <span class="grow"></span>
+  <button id="folder" class="ghost" title="Copies of your data made before every save">Safety copies</button>
+</header>
+<div id="warn" class="warn" hidden></div>
+<section class="card" id="fix">
+  <b>Fix one word in all names</b>
+  <input id="from" placeholder="Wrong spelling, e.g. Benal" size="22">
+  <span>→</span>
+  <input id="to" placeholder="Right spelling, e.g. Benali" size="22">
+  <button id="apply">Change it</button>
+  <span id="fixmsg" class="note"></span>
+</section>
+<section class="bar">
+  <input id="q" placeholder="Search a name…" size="26">
+  <select id="cls"></select>
+  <label><input type="checkbox" id="onlyChanged"> only changed</label>
+  <span class="grow"></span>
+  <span id="count" class="note"></span>
+  <button id="undoAll" class="ghost">Undo all</button>
+  <button id="save" class="primary">Save</button>
+</section>
+<div id="tableWrap"><table>
+  <thead><tr><th>N°</th><th>Class</th><th>Name (family name first)</th><th class="ar">الاسم بالعربية</th><th></th></tr></thead>
+  <tbody id="body"></tbody>
+</table></div>
+<div id="msg" class="msg" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

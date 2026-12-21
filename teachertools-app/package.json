@@ -1,0 +1,52 @@
+{
+  "name": "teacher-tools",
+  "productName": "Teacher Tools",
+  "version": "1.0.0",
+  "description": "Exam papers, name slips and name corrections in one app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "25.1.8"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438"
+  },
+  "build": {
+    "appId": "com.teacher.companion.teachertools",
+    "productName": "Teacher Tools",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "tools/**",
+      "app/**",
+      "!app/slips/names-dict.json.bak",
+      "!node_modules/pdfjs-dist/{legacy,web,types,image_decoders,lib}/**",
+      "!node_modules/pdfjs-dist/build/{pdf.mjs,pdf.worker.mjs,pdf.sandbox*,pdf.renderer*,*.d.mts}",
+      "!node_modules/pdfjs-dist/**/*.map",
+      "!node_modules/@napi-rs/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "app/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Teacher Tools",
+      "artifactName": "TeacherTools-Setup.exe"
+    },
+    "portable": {
+      "artifactName": "TeacherTools-portable.exe"
+    }
+  }
+}

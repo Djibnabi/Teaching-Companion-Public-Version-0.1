@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'self' data: blob:">
+<title>Name Slips</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>✂ Name Slips</h1>
+  <span class="sub">Cursive name slips for your pupils – 16 on a page</span>
+  <span class="grow"></span>
+  <span id="about" class="sub"></span>
+</header>
+<main>
+  <section id="left">
+    <div class="card">
+      <h2>1. Where are the names?</h2>
+      <div class="row">
+        <select id="tcClass"><option value="">From Teaching Companion…</option></select>
+        <button id="openList">📂 Open a list (Excel, CSV, text)…</button>
+        <button id="pasteBtn">📋 Type or paste names</button>
+      </div>
+      <div id="drop" class="hint">…or drop an Excel / CSV / text file here. The Ministry marks file (الرقمنة) works: choose the class sheet.</div>
+      <div id="pasteBox" class="hidden">
+        <textarea id="paste" rows="7" placeholder="One pupil per line – Arabic or English"></textarea>
+        <div class="row"><button id="pasteUse" class="p">Use these names</button></div>
+      </div>
+      <div id="fileBox" class="hidden">
+        <div class="row"><b id="fileName"></b></div>
+        <div class="row">
+          <label>Sheet <select id="sheet"></select></label>
+          <label>Family name <select id="colFam"></select></label>
+          <label>First name <select id="colGiv"></select></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Check the names</h2>
+      <div class="row">
+        <label class="rad"><input type="radio" name="mode" value="ar"> Arabic → English</label>
+        <label class="rad"><input type="radio" name="mode" value="en"> English → English</label>
+        <label class="chk"><input type="checkbox" id="caps" checked> Tidy capitals</label>
+        <span class="grow"></span>
+        <button id="tickAll">Tick all</button><button id="untickAll">Untick all</button>
+      </div>
+      <div id="modeHint" class="hint"></div>
+      <div id="tableWrap"><table id="tbl"><thead><tr><th></th><th>#</th><th>From the list</th><th>On the slip (you can change it)</th></tr></thead><tbody></tbody></table>
+        <div id="empty" class="hint">No names yet – choose a class or open a list above.</div></div>
+    </div>
+  </section>
+
+  <section id="right">
+    <div class="card">
+      <h2>3. The slips</h2>
+      <div class="row">
+        <label>Small label on each slip <input id="label" size="12" placeholder="e.g. 5PS A"></label>
+        <label class="chk"><input type="checkbox" id="trace" checked> Grey copy to trace</label>
+      </div>
+      <div class="row">
+        <span id="info" class="info"></span>
+        <span class="grow"></span>
+        <select id="printer"></select>
+        <button id="printBtn" class="p">🖨 Print</button>
+        <button id="pdfBtn">💾 Save as PDF</button>
+      </div>
+      <div id="msg" class="msg"></div>
+    </div>
+    <div id="previewWrap"><iframe id="preview" title="Preview"></iframe></div>
+  </section>
+</main>
+<script src="translit.js"></script>
+<script src="slips.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

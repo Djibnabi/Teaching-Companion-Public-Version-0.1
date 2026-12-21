@@ -1,0 +1,43 @@
+TEACHING COMPANION – HOW TO USE IT (simple guide)
+==================================================
+Free to use. Not for commercial use in any way (see LICENSE).
+
+1. INSTALL
+- Phone or tablet (Android): download the .apk from the Releases page, open it, and allow "install from this source" if Android asks.
+- Windows PC: download the Teaching Companion zip, unzip it anywhere and open TeachingCompanion.exe (nothing to install).
+- Teacher Tools (Windows): download TeacherTools-Setup.exe and run it. SmartScreen may say "unknown publisher": this is normal for a free app with no paid certificate.
+- To update or reinstall: use the same Releases page (the "About" button inside each app opens it).
+
+2. FIRST START (Teaching Companion)
+- Open the menu (the three dots) and choose "Header": write your school, your directorate, the school year and your name. These appear on every printout.
+- Add your learners: "Import list" (an Excel or CSV list of names), or add them one by one. Choose the level (3PS, 4PS, 5PS) and the group (A or B) at the top.
+- The 3 terms are at the top: pick the term you are working on.
+
+3. EVERY DAY
+- Marks notebook: type the oral, reading, writing and exam marks for each pupil. The result and the remark are calculated for you.
+- Grid entry: tap a box to give A / B / C / D for each criterion.
+- Attendance: mark absent or late. Tap an absent pupil who arrives to record the time.
+- Quick oral: go through the class one pupil at a time and mark the skills.
+- Seating: place pupils on desks (press and hold a name, then drag it).
+- Timetable: enter your lessons once; the app opens the right class for you.
+- Random pupil / Timer: small helpers for the class.
+
+4. END OF TERM
+- Class insights: charts of results, who passed, who needs help, with a remark you can write or let the app draft.
+- Menu > Export: Excel workbook, grid PDF, marks notebook PDF, end-of-year cards (for this class or all classes).
+- The Excel files can be printed as they are.
+
+5. KEEP YOUR DATA SAFE
+- Menu > "Backup now" saves a copy. Do this often, and always before changing phone.
+- Sync between phone/tablet and PC: both use one shared file in a Google Drive folder. Choose the folder in the menu (PC: Shared folder; phone: Sync now / Change the sync file). Start from the device that already has your data.
+- If two devices changed the same mark differently, the app shows a "conflict" and lets you pick. Nothing is lost silently.
+- Undo (Ctrl+Z on PC, or the bar at the bottom) takes back your last change.
+
+6. TEACHER TOOLS (Windows) – three tabs
+- Exam Papers: open your exam (Word, PDF or a photo), choose the class, choose Exam (one A4 per pupil) or Assessment (two A5 copies on one A4), then Print or Export as PDF. Each paper gets the pupil's name in cursive and a small copy code. "Check a code" tells you whose copy it is.
+- Name Slips: choose the names (from Teaching Companion, a file, or pasted), check the spelling on the right, then print 16 cursive slips per page. Pupils trace the grey copy.
+- Name Corrector: fix how a pupil's name is written once; Teaching Companion, Name Slips and Exam Papers all follow. Close Teaching Companion on the PC before pressing Save. A safety copy is made first.
+
+7. HELP
+- Found a bug or have an idea? Open an Issue on the project page:
+  https://github.com/Djibnabi/Teaching-Companion-Public-Version-0.1
