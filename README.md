@@ -8,6 +8,8 @@ A free set of tools for primary-school English teachers.
 > You may use, copy and share it for teaching and other non-commercial purposes. You may not sell it, charge for it,
 > put ads in it, or use it in a paid product or service. Full terms: see [LICENSE](LICENSE) (PolyForm Noncommercial 1.0.0).
 
+**📖 Full guide with screenshots and examples:** [guide/GUIDE.md](guide/GUIDE.md) (every name in it is invented).
+
 ## What is in it
 
 | Part | What it is | Where |

@@ -1,7 +1,7 @@
 {
   "name": "teacher-tools",
   "productName": "Teacher Tools",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Exam papers, name slips and name corrections in one app",
   "main": "main.js",
   "scripts": {

@@ -18,12 +18,16 @@ ipcMain.handle('sl:tc-classes', safe(() => {
   const f = path.join(process.env.APPDATA || '', 'TeachingCompanion', 'data2.json');
   if (!fs.existsSync(f)) return { classes: [] };
   const d = JSON.parse(fs.readFileSync(f, 'utf8'));
-  const school = (d.settings && d.settings.school) || '';
+  const st = d.settings || {}, schools = d.schools || [];
+  // the current school: learners are tied to the school's id (as Exam Papers does it)
+  const cur = (st.curSchool && schools.some(x => x.id === st.curSchool)) ? st.curSchool : (schools[0] ? schools[0].id : '');
+  const schoolOf = x => x.school || (schools[0] ? schools[0].id : '');
+  const school = (schools.find(x => x.id === cur) || {}).name || st.school || '';
   const trash = new Set((d.trash || []).map(t => t && t.id));
   const nb = d.nb || {};
   const byClass = new Map();
   for (const x of d.learners || []) {
-    if (trash.has(x.id) || !['', school].includes(x.school || '')) continue;
+    if (trash.has(x.id) || schoolOf(x) !== cur) continue;
     const k = `${x.level} ${x.group}`;
     if (!byClass.has(k)) byClass.set(k, []);
     byClass.get(k).push(x);

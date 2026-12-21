@@ -39,7 +39,7 @@ async function loadClasses() {
   $('school').textContent = d.error ? '' : [d.school, d.year].filter(Boolean).join(' · ');
   // the school written on the papers: what he typed last time, else Teaching Companion's school + "primary school"
   const sn = $('schoolName');
-  if (!sn.value) sn.value = localStorage.getItem('school') ?? (!d.error && d.school ? `${d.school} primary school` : '');
+  if (!sn.value) sn.value = localStorage.getItem('school') ?? (!d.error && d.school ? (/school/i.test(d.school) ? d.school : `${d.school} primary school`) : '');
   const chip = (c, i, small) => {
     const l = document.createElement('label');
     l.className = 'chip';

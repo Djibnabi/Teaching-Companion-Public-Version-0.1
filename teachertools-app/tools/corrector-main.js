@@ -24,10 +24,13 @@ const readData = () => JSON.parse(fs.readFileSync(dataFile(), 'utf8'));
 ipcMain.handle('nc:load', safe(() => {
   if (!fs.existsSync(dataFile())) return { error: 'Teaching Companion has no data on this PC yet (' + dataFile() + ').' };
   const d = readData();
-  const school = (d.settings && d.settings.school) || '';
+  const st = d.settings || {}, schools = d.schools || [];
+  const cur = (st.curSchool && schools.some(x => x.id === st.curSchool)) ? st.curSchool : (schools[0] ? schools[0].id : '');
+  const schoolOf = x => x.school || (schools[0] ? schools[0].id : '');
+  const school = (schools.find(x => x.id === cur) || {}).name || st.school || '';
   const trash = new Set((d.trash || []).map(t => t && t.id));
   const nb = d.nb || {};
-  const rows = (d.learners || []).filter(x => x && !trash.has(x.id) && ['', school].includes(x.school || '')).map((x, i) => {
+  const rows = (d.learners || []).filter(x => x && !trash.has(x.id) && schoolOf(x) === cur).map((x, i) => {
     const n = parseInt(nb[`${x.id}|0|num`], 10);
     return { id: x.id, level: x.level, group: x.group, num: isNaN(n) ? 1000 + i : n, name: String(x.name || ''), ar: String(nb[`${x.id}|0|nar`] || '') };
   });

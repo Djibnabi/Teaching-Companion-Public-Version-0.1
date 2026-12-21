@@ -10,18 +10,18 @@ import java.io.File
 
 /** Version number and the project page. This app never updates itself: new versions are downloaded from the project page. */
 object PcUpdater {
+    /** true while the About box is open (opened from the menu). */
+    var showAbout by mutableStateOf(false)
     const val PAGE = "https://github.com/Djibnabi/Teaching-Companion-Public-Version-0.1"
     fun myBuild(): Int = try { PcUpdater::class.java.getResourceAsStream("/build.txt")?.bufferedReader()?.readText()?.trim()?.toIntOrNull() ?: 0 } catch (e: Exception) { 0 }
     fun openPage(path: String = "/releases") { try { java.awt.Desktop.getDesktop().browse(java.net.URI(PAGE + path)) } catch (e: Exception) { } }
 }
 
-/** A small "About" button in the corner with the link to the project page (new versions, reinstalling). */
+/** The About box (opened from the menu) with the link to the project page (new versions, reinstalling). */
 @Composable
 fun BoxScope.UpdateHost(dataDir: File) {
-    var open by remember { mutableStateOf(false) }
-    TextButton(onClick = { open = true }, modifier = Modifier.align(Alignment.BottomStart).padding(4.dp)) { Text("ⓘ About", style = MaterialTheme.typography.labelSmall) }
-    if (open) AlertDialog(
-        onDismissRequest = { open = false },
+    if (PcUpdater.showAbout) AlertDialog(
+        onDismissRequest = { PcUpdater.showAbout = false },
         title = { Text("Teaching Companion") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -31,5 +31,5 @@ fun BoxScope.UpdateHost(dataDir: File) {
             }
         },
         confirmButton = { TextButton(onClick = { PcUpdater.openPage() }) { Text("Open the download page") } },
-        dismissButton = { TextButton(onClick = { open = false }) { Text("Close") } })
+        dismissButton = { TextButton(onClick = { PcUpdater.showAbout = false }) { Text("Close") } })
 }

@@ -365,6 +365,7 @@ fun DesktopApp(s: Store, pc: PcSettings, ctx: Context, dark: Boolean) {
                         DropdownMenuItem(text = { Text("Open exports folder") }, onClick = {
                             menu = false; ctx.exportDir.mkdirs(); openFolder(ctx.exportDir)
                         })
+                        DropdownMenuItem(text = { Text("ⓘ About / get the latest version") }, onClick = { menu = false; PcUpdater.showAbout = true })
                     }
                 }
             }
