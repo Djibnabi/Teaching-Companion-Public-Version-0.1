@@ -34,7 +34,8 @@ private const val SeatRowsDefault = 5
 private const val SeatRowsMax = 15
 private const val SeatCols = 6        // desks in a new row
 private const val SeatColsMax = 8
-fun genderColor(l: Learner) = if (l.gender == "F") GirlColor else BoyColor
+val NotSetColor = Color(0xFF78909C)
+fun genderColor(l: Learner) = when (l.gender) { "F" -> GirlColor; "M" -> BoyColor; else -> NotSetColor }
 
 /** A name being dragged: who, from which desk ("" = from a side list), and where the finger is (root coordinates). */
 private class SeatDrag(val id: String, val fromDesk: String)
@@ -120,12 +121,12 @@ fun SeatingView(s: Store, list: List<Learner>, level: String, group: String) {
             Spacer(Modifier.height(6.dp))
             people.forEach { l ->
                 Draggable(l.id, start(l.id, ""), move, ::drop) {
-                    Text(l.name, color = col, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    Text(l.name, color = genderColor(l), fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp).alpha(if (drag?.id == l.id) 0.3f else 1f)
                             .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(10.dp)).padding(horizontal = 8.dp, vertical = 6.dp))
                 }
             }
-            if (people.isEmpty()) Text("Everyone is seated.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (people.isEmpty()) Text("Nobody left to seat here.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 
@@ -203,12 +204,12 @@ fun SeatingView(s: Store, list: List<Learner>, level: String, group: String) {
             plan(Modifier.weight(1.4f).fillMaxWidth())
             Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Side("👧 Girls", girls, GirlColor, Modifier.weight(1f).onGloballyPositioned { leftBox = it.boundsInRoot() })
-                Side("👦 Boys", boys, BoyColor, Modifier.weight(1f).onGloballyPositioned { rightBox = it.boundsInRoot() })
+                Side("👦 Boys / not set", boys, BoyColor, Modifier.weight(1f).onGloballyPositioned { rightBox = it.boundsInRoot() })
             }
         } else Row(Modifier.fillMaxSize().padding(10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Side("👧 Girls", girls, GirlColor, Modifier.width(170.dp).onGloballyPositioned { leftBox = it.boundsInRoot() })
             plan(Modifier.weight(1f).fillMaxHeight())
-            Side("👦 Boys", boys, BoyColor, Modifier.width(170.dp).onGloballyPositioned { rightBox = it.boundsInRoot() })
+            Side("👦 Boys / not set", boys, BoyColor, Modifier.width(170.dp).onGloballyPositioned { rightBox = it.boundsInRoot() })
         }
         // the name under the finger while dragging
         drag?.let { d ->

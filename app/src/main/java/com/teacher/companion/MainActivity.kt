@@ -303,7 +303,6 @@ fun App(s: Store, goTo: Pair<String, String>? = null, onHome: () -> Unit = {}) {
                         DropdownMenuItem(text = { Text("Trash (deleted learners)…") }, onClick = { close(); showTrash = true })
                         LearnerLockItem(s, { close() }) { say(it) }
                         DropdownMenuItem(text = { Text("Start a new school year…") }, onClick = { close(); showYear = true })
-                        DropdownMenuItem(text = { Text("ⓘ About / get the latest version") }, onClick = { close(); try { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://github.com/Djibnabi/Teaching-Companion-Public-Version-0.1/releases"))) } catch (e: Exception) { } })
                         DropdownMenuItem(text = { MenuTwoLines("🔄 Sync now", DriveFiles.lastTime(ctx, DriveFiles.SYNC).let { if (it.isEmpty()) "with the PC, through Google Drive" else "last sync: $it" }) },
                             onClick = { close(); syncNow() })
                         DropdownMenuItem(text = { Text("Change the sync file…") }, onClick = { close(); syncPicker.launch(arrayOf("*/*")) })
@@ -344,6 +343,7 @@ fun App(s: Store, goTo: Pair<String, String>? = null, onHome: () -> Unit = {}) {
                             close()
                             say(try { "Saved: " + exportPdfAll(ctx, s, term) } catch (e: Exception) { "Export failed: " + e.message })
                         })
+                        DropdownMenuItem(text = { Text("ⓘ About / get the latest version") }, onClick = { close(); try { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://github.com/Djibnabi/Teaching-Companion-Public-Version-0.1/releases"))) } catch (e: Exception) { } })
     }
 
     if (showTT) { TimetableScreen(s) { showTT = false }; return }

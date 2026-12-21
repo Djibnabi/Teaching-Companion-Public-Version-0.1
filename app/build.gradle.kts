@@ -11,8 +11,8 @@ android {
         applicationId = "com.teacher.companion.teacher"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
     }
     // A release key kept OUTSIDE the project: put its details in keystore.properties (never share that file).
     // Without it the build is signed with the normal Android debug key, which is fine for trying it out.
